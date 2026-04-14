@@ -1,0 +1,11 @@
+// water_monitor.gatt — GATT database for Water Level Monitor
+
+PRIMARY_SERVICE, GAP_SERVICE
+CHARACTERISTIC, GAP_DEVICE_NAME, READ, "WaterMonitor"
+
+// Nordic UART Service (NUS) — standard BLE serial profile
+// Phone subscribes on the TX characteristic to receive readings and alerts.
+// RX characteristic is present but unused (Pico does not read phone input).
+PRIMARY_SERVICE, 6E400001-B5A3-F393-E0A9-E50E24DCCA9E
+CHARACTERISTIC,  6E400002-B5A3-F393-E0A9-E50E24DCCA9E, DYNAMIC | WRITE | WRITE_WITHOUT_RESPONSE,
+CHARACTERISTIC,  6E400003-B5A3-F393-E0A9-E50E24DCCA9E, DYNAMIC | NOTIFY,
